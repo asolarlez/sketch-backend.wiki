@@ -79,27 +79,26 @@ row
 row
 ...
 ```
-where each row has space-seperated values   
+where each row has space-seperated values that have types corresponding to the input type signature of the harness that will use this file for concretization of constraints.
 
-that have types corresponding to the input type signature of the harness   
-
-that will use this file for concretization of constraints.  
-
-
-For the sketch below
+For the purpose of this tutorial, all we really need to know about the sketches above is that they have a harness called sketch_main, and that both of them receive an inputs file.
 ```
 @FromFile("path-to-data.data")
 harness sketch_main(...) { ... }
 ```
+
+To start off with our adventures in implementing synthesis strategies, we start by invoking a call to Sktch's CEGIS Solver by calling solve_sketch(SketchFunction, File, Finder = SATFinder [or NumericalFinder or EnumerationFinder]).
+
 .hsk file:
 ```
 hypersketch main_call_cegis()
 {
-    // file_name is available in the namespace as of Aug 12.
-    //It's asserted that all harnesses in the .sk file share the same file path if any.
-    file = File(file_name, sketch_main__Wrapper);
-    solution = SATSolver(sketch_main__Wrapper, file);
-    ret = sketch_main__Wrapper.produce_executable(solution);
-    return ret;
+    // file_name is available in the namespace [as of Aug 12].
+    // It's asserted that all harnesses in the .sk file share the same file path if any.
+    // [as of Aug 12]
+    file = File(file_name, sketch_main__Wrapper); //read file
+    solution = solve_sketch(sketch_main__Wrapper, file); // solve sketch
+    ret = sketch_main__Wrapper.produce_executable(solution); // produce executable program
+    return ret; // return executable program.
 }
 ```
